@@ -1,6 +1,6 @@
-# The distance to gap closure sets the triplet energy of phenylenes: code and data
+# The Geometry of Gap Closure Governs Triplet Relaxation in Phenylenes: code and data
 
-Code and data for the paper *The distance to gap closure sets the triplet energy of phenylenes* (X. Yu). Every number, table and figure in the paper and its Supporting Information (SI) comes from a script in this repository.
+Code and data for the paper *The Geometry of Gap Closure Governs Triplet Relaxation in Phenylenes* (X. Yu). Every number, table and figure in the paper and its Supplementary Material (SI) comes from a script in this repository.
 
 > Author: Xiyao Yu (School of Chemistry, Chemical Engineering and Biotechnology, Nanyang Technological University, Singapore; ORCID [0009-0006-2673-5269](https://orcid.org/0009-0006-2673-5269)) · Archive: [doi:10.5281/zenodo.23448791](https://doi.org/10.5281/zenodo.23448791) · Code: MIT (`LICENSE`) · Data and figures: CC BY 4.0 (`LICENSE-DATA`)
 
@@ -16,8 +16,9 @@ The closure threshold ρ of a carbon skeleton is the smallest relative change of
 | `beyond_huckel/` | Hückel–SSH and PPP triplet energies of all 467 classes with N ≤ 9; nearest closed-gap geometry; UB3LYP triplets of small phenylenes |
 | `analysis/` | Table 1, lowest PPP triplets, classes and molecules within classes, symmetry breaking, DFT of the isomers and of molecules A and B |
 | `analysis/geometry/` | Thresholds and closing-pattern agreement at given geometries (Sections 3, 4 and 8) |
-| `closure_energy/` | Lower bound on the triplet energy, acene pairs, cheapest closed-gap geometry (Section 5, SI Section S6) |
-| `figures/` | Figure files of the paper. Figs. 1, 2, 4b–c and 5 are TikZ/pgfplots files with the plotted numbers written in them |
+| `closure_energy/` | Lower bound on the triplet energy, acene pairs, cheapest closed-gap geometry (SI Section S6) |
+| `closure_scan/` | UB3LYP/6-31G* closure-path scans along the Hückel–SSH vector to the nearest closed-gap geometry (Fig. 9, SI Section S7.9) |
+| `figures/` | Figure files and figure-generation scripts, including `figures/make_jcp_figures.py` and the final JCP vector PDFs in `figures/jcp/` |
 
 ## Where each result comes from
 
@@ -27,6 +28,8 @@ Run every script from its own folder (`cd analysis; python census_final.py`); pa
 
 | Item | Script | Output or data |
 |---|---|---|
+| Figs. 1, 3, 4, 6, 7, 8: Hückel–SSH closure PES of A and B, gluing construction, $\rho \to N_{\mathrm{eff}}^{(2/\infty)} \to U \to E_{T_1}$ bridge, linear/angular/branched asymptotic scaling, real-space localization of A and B, and 2D $(q_+, q_-)$ landscape of angular [3]phenylene | `analysis/jcp_bridge_scaling_pes.py`, then `figures/make_jcp_figures.py` | `analysis/jcp_upgrade_data.json`, `figures/jcp/Fig1.pdf`, `Fig3.pdf`, `Fig4.pdf`, `Fig6.pdf`, `Fig7.pdf`, `Fig8.pdf` |
+| Fig. 9, SI Section S7.9: UB3LYP/6-31G* closure-path scans for biphenylene, linear [3]phenylene, and angular [3]phenylene | `closure_scan/closure_scan.py` (or `closure_scan_colab.ipynb`) | `closure_scan/*_scan.json`, `closure_scan/RESULTS.md`, `figures/jcp/Fig9.pdf` |
 | Fig. 1: lowest PPP triplet of the 281 nine-ring classes against ρ and against the gap; molecules A and B | `analysis/fig1_hook_data.py` | prints the coordinates in `figures/hook_rho.tex`, `figures/hook_gap.tex` |
 | Fig. 1, Section 6: B3LYP//xTB triplets of A and B, 1.62 and 1.44 eV | `analysis/dft_hook_ab.py` | `analysis/dft_hook_ab_A.json`, `dft_hook_ab_B.json` |
 | Fig. 2: mechanism sketch | drawn from the one-dimensional model of Section 5 | `figures/scheme.tex` |
@@ -49,7 +52,7 @@ Run every script from its own folder (`cd analysis; python census_final.py`); pa
 | Section 8: symmetric and broken Hückel–SSH triplet of angular [3]phenylene (0.022 \|β\|, 86 % of bonds, 97 % of the change) | `analysis/angular3_symmetry_hssh.py` | printed |
 | Section 8: symmetry of the UB3LYP triplets; agreement of their bond-length changes with the closing patterns | `analysis/geometry/dft_symmetry_check.py`, `analysis/geometry/dft_closing_agreement.py <molecule>` | printed |
 
-### Supporting Information
+### Supplementary Material
 
 | Item | Script | Output or data |
 |---|---|---|
